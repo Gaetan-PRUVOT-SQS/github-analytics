@@ -18,7 +18,7 @@ Web dashboard to analyze a **GitHub account** or a **repository**: languages, co
 - Languages with percentages and charts
 - Contributors and contribution shares
 - Commits (timeline, weekdays, UTC hours, heatmap)
-- Open issues and pull requests
+- Open issues and pull requests (samples)
 - Releases
 - Light / dark theme
 
@@ -31,7 +31,7 @@ Web dashboard to analyze a **GitHub account** or a **repository**: languages, co
 ### Flexible input
 - Account: `octocat` or `https://github.com/octocat`
 - Repository: `owner/repo` or full GitHub URL
-- Optional GitHub token (browser session or `.env.local`)
+- Optional GitHub token (browser session only)
 
 ## Prerequisites
 
@@ -45,16 +45,9 @@ Web dashboard to analyze a **GitHub account** or a **repository**: languages, co
 git clone <repo-url>
 cd github-analytics
 npm install
-cp .env.local.example .env.local
 ```
 
-Edit `.env.local` if you want a server-side token:
-
-```env
-GITHUB_TOKEN=your_token_here
-```
-
-Never commit your token.
+Requests without a visitor token use GitHub’s anonymous API. A deployment’s `GITHUB_TOKEN` is never used by the app. Never commit your token.
 
 ## Getting started
 

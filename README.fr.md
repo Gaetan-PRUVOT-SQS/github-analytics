@@ -18,7 +18,7 @@ Tableau de bord web pour analyser un **compte GitHub** ou un **dépôt** : langa
 - Langages avec pourcentages et graphiques
 - Contributeurs et parts de contributions
 - Commits (timeline, jours de la semaine, heures UTC, heatmap)
-- Issues et pull requests ouvertes
+- Issues et pull requests ouvertes (échantillons)
 - Releases
 - Thème clair / sombre
 
@@ -31,7 +31,7 @@ Tableau de bord web pour analyser un **compte GitHub** ou un **dépôt** : langa
 ### Saisie flexible
 - Compte : `octocat` ou `https://github.com/octocat`
 - Dépôt : `owner/repo` ou URL GitHub complète
-- Token GitHub optionnel (session navigateur ou `.env.local`)
+- Token GitHub optionnel (session navigateur uniquement)
 
 ## Prérequis
 
@@ -45,16 +45,9 @@ Tableau de bord web pour analyser un **compte GitHub** ou un **dépôt** : langa
 git clone <url-du-repo>
 cd github-analytics
 npm install
-cp .env.local.example .env.local
 ```
 
-Édite `.env.local` si tu veux un token serveur :
-
-```env
-GITHUB_TOKEN=ton_token_ici
-```
-
-Ne commit jamais ton token.
+Sans jeton du visiteur, les appels à GitHub restent anonymes. L’application n’utilise jamais le `GITHUB_TOKEN` du déploiement. Ne publie jamais ton jeton dans le dépôt.
 
 ## Démarrage
 

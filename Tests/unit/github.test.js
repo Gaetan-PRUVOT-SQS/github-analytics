@@ -310,15 +310,15 @@ describe("TC-U-GH : token et réponses JSON", function () {
     return new Request("http://127.0.0.1/api/repo/a/b", { headers: headers });
   }
 
-  test("TC-U-GH-18 token de l'en-tête prioritaire sur celui du serveur", function () {
+  test("TC-U-GH-18 seul le token valide du visiteur est utilisé", function () {
     process.env.GITHUB_TOKEN = "ghp_servertoken";
     expect(getTokenFromRequest(request("ghp_headertoken"))).toBe("ghp_headertoken");
   });
 
-  test("TC-U-GH-19 en-tête absent ou invalide : token du serveur", function () {
+  test("TC-U-GH-19 le token de déploiement est ignoré sans en-tête valide", function () {
     process.env.GITHUB_TOKEN = "ghp_servertoken";
-    expect(getTokenFromRequest(request(null))).toBe("ghp_servertoken");
-    expect(getTokenFromRequest(request("bad token!"))).toBe("ghp_servertoken");
+    expect(getTokenFromRequest(request(null))).toBeNull();
+    expect(getTokenFromRequest(request("bad token!"))).toBeNull();
   });
 
   test("TC-U-GH-20 aucun token valide : null", function () {
@@ -330,6 +330,7 @@ describe("TC-U-GH : token et réponses JSON", function () {
   test("TC-U-GH-21 jsonError garde le statut, 500 si absent", async function () {
     var res = jsonError({ status: 502, errorCode: "network", message: "x" });
     expect(res.status).toBe(502);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(await res.json()).toEqual({ error: "network", message: "x" });
     expect(jsonError({ status: 0, errorCode: "e", message: "m" }).status).toBe(500);
   });
@@ -337,6 +338,7 @@ describe("TC-U-GH : token et réponses JSON", function () {
   test("TC-U-GH-22 jsonOk renvoie 200 et le corps JSON", async function () {
     var res = jsonOk({ a: 1 });
     expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(await res.json()).toEqual({ a: 1 });
   });
 });

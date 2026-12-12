@@ -5,10 +5,10 @@
 | Mesure | Détail |
 |--------|--------|
 | Validation des noms | `lib/security.js` : owner, repo, username (anti path traversal) |
-| Tokens | nettoyage, longueur max, pas de retours ligne ; jamais en URL ni log |
+| Tokens | jeton du visiteur uniquement, jamais de jeton de déploiement ; pas de stockage dans les caches HTTP |
 | Appels GitHub | chemins relatifs uniquement vers `api.github.com` (anti-SSRF) ; redirections suivies à la main, 3 au plus, seulement vers `https://api.github.com` |
 | En-têtes HTTP | CSP, X-Frame-Options DENY, nosniff, Referrer-Policy |
-| Secrets | `.env*` ignoré par git ; modèle `.env.local.example` sans secret |
+| Secrets | `.env*` ignoré par git |
 
 ### Entrées refusées (exemples)
 

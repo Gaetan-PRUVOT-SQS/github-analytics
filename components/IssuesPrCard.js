@@ -16,7 +16,7 @@ function IssuesPrCard(props) {
         </div>
         <div className="stat">
           <strong>{pulls ? pullsCount : "-"}</strong>
-          <span className="muted">Pull requests</span>
+          <span className="muted">Pull requests (échantillon)</span>
         </div>
       </div>
 

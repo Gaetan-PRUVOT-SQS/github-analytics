@@ -12,6 +12,7 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const { startMockGithub } = require("../Tests/helpers/mock-github.js");
+const { INVALID_TOKEN } = require("../Tests/fixtures/github.js");
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const HOST = "127.0.0.1";
@@ -118,10 +119,10 @@ async function main() {
   const baseUrl = "http://" + HOST + ":" + port;
   const nextBin = path.join(ROOT, "node_modules", "next", "dist", "bin", "next");
 
-  // GITHUB_TOKEN vidé : aucun vrai token ne part, même vers le faux GitHub
+  // Le faux GitHub refuse ce jeton factice : les requêtes anonymes ne doivent jamais le transmettre.
   const env = Object.assign({}, process.env, {
     GITHUB_API_BASE: mock.url,
-    GITHUB_TOKEN: "",
+    GITHUB_TOKEN: INVALID_TOKEN,
     NEXT_TELEMETRY_DISABLED: "1",
     TZ: "UTC",
   });
